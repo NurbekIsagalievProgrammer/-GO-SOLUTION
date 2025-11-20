@@ -1,0 +1,8 @@
+suite_namespace: tests\unit
+actor: UnitTester
+modules:
+    enabled:
+        - Asserts
+        - Yii2:
+            configFile: 'config/test.php'
+

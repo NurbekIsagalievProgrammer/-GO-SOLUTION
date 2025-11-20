@@ -1,0 +1,60 @@
+### Library API Examples
+
+@baseUrl = http://localhost:8000
+@token = YOUR_TOKEN_HERE
+
+### 1. Регистрация нового пользователя
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+### 2. Авторизация (получение JWT токена)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "password": "password123"
+}
+
+### 3. Просмотр профиля (требуется авторизация)
+GET {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+
+### 4. Получить список всех книг (с пагинацией)
+GET {{baseUrl}}/books?page=1&per-page=10
+
+### 5. Получить информацию о книге
+GET {{baseUrl}}/books/1
+
+### 6. Добавить книгу (требуется авторизация)
+POST {{baseUrl}}/books
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "Война и мир",
+    "author": "Лев Толстой",
+    "description": "Роман-эпопея о русском обществе эпохи войн против Наполеона"
+}
+
+### 7. Обновить данные книги (требуется авторизация, только создатель)
+PUT {{baseUrl}}/books/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "Война и мир (обновлено)",
+    "author": "Лев Николаевич Толстой",
+    "description": "Обновленное описание"
+}
+
+### 8. Удалить книгу (требуется авторизация, только создатель)
+DELETE {{baseUrl}}/books/1
+Authorization: Bearer {{token}}
+

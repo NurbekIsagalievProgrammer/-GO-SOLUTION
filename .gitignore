@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# Yii
+/vendor/
+/node_modules/
+/runtime/
+/web/assets/
+
+# Database
+*.sqlite
+*.db
+
+# Environment
+.env
+.env.local
+
+# Composer
+composer.lock
+
